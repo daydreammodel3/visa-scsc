@@ -47,6 +47,8 @@ describe('任意データの route', () => {
   it('壊れた任意データや、整列以外では標準に戻る', () => {
     expect(parseHash('#/bubble/0/custom/1,abc').dataset).toBe('standard');
     expect(parseHash('#/bubble/0/custom/5').dataset).toBe('standard');
+    expect(parseHash('#/bubble/1/custom/%')).toEqual({ algorithmId: 'bubble', step: 1, dataset: 'standard' });
+    expect(parseHash('#/compare/bubble/quick/1/%').dataset).toBe('standard');
     expect(parseHash('#/stack/0/custom/1,2').dataset).toBe('standard');
     expect(parseHash('#/compare/bubble/quick/0/1,999').dataset).toBe('standard');
   });
