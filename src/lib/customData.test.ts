@@ -13,6 +13,19 @@ describe('parseCustom', () => {
       expect(parseCustom(bad).ok, bad).toBe(false);
     }
   });
+  it('エラー文に、長い入力をそのまま出さない', () => {
+    for (const long of ['x'.repeat(1000), '9'.repeat(1000)]) {
+      const r = parseCustom(long);
+      expect(r.ok).toBe(false);
+      if (!r.ok) {
+        expect(r.error.length).toBeLessThan(60);
+        expect(r.error).not.toContain('Infinity');
+      }
+    }
+  });
+  it('こわれた URL でも落ちない', () => {
+    for (const bad of ['%', '%ZZ', '%E0%A4%A', '1,2%']) expect(decodeCustom(bad), bad).toBeUndefined();
+  });
   it('URL との往復', () => {
     expect(decodeCustom(encodeCustom([9, 4, 7, 1]))).toEqual([9, 4, 7, 1]);
     expect(decodeCustom('1,999')).toBeUndefined();

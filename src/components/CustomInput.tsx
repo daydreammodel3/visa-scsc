@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { CUSTOM_MAX_COUNT, CUSTOM_MAX_VALUE, CUSTOM_MIN_COUNT, CUSTOM_MIN_VALUE, parseCustom } from '../lib/customData';
+import { CUSTOM_MAX_COUNT, CUSTOM_MAX_LENGTH, CUSTOM_MAX_VALUE, CUSTOM_MIN_COUNT, CUSTOM_MIN_VALUE, parseCustom } from '../lib/customData';
 
 interface Props {
   initial: number[];
@@ -36,6 +36,7 @@ export function CustomInput({ initial, onApply }: Props) {
           type="text"
           inputMode="numeric"
           value={text}
+          maxLength={CUSTOM_MAX_LENGTH}
           onChange={(e) => setText(e.target.value)}
           aria-invalid={error !== null}
           aria-describedby={error ? `${id}-err` : undefined}

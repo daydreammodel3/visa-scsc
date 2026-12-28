@@ -864,6 +864,7 @@ button {
 /* 任意データ */
 .custom-input {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 4px;
   flex-basis: 100%;
@@ -903,6 +904,7 @@ button {
 }
 .custom-error {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 0.85rem;
   font-weight: 700;
   color: #c92a2a;
@@ -961,6 +963,8 @@ button {
 
 /* データの選択 */
 .data-picker {
+  min-width: 0;
+  max-width: 100%;
   flex-basis: 100%;
   display: flex;
   align-items: center;
