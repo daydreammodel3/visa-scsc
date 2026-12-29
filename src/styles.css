@@ -266,6 +266,9 @@ button {
 .credit b {
   color: var(--accent-ink);
 }
+.credit a {
+  color: inherit;
+}
 
 
 /* 操作バー */
