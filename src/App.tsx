@@ -12,6 +12,7 @@ import { SPEEDS, StepControls, type Speed } from './components/StepControls';
 import { useHashRoute, useSyncHash } from './hooks/useHashRoute';
 import { useNavDrawer } from './hooks/useNavDrawer';
 import { usePlayback } from './hooks/usePlayback';
+import { countView, GA_ID } from './lib/analytics';
 import { findLang } from './lib/code';
 import { DEFAULT_COMPARE, toHash } from './lib/route';
 import { comparisonIndices } from './lib/steps';
@@ -46,6 +47,8 @@ export default function App() {
   const fmt = useCallback((i: number) => i + base, [base]);
 
   useEffect(() => save('lang', lang), [lang]);
+  const comparing = !!compare;
+  useEffect(() => (comparing ? countView('compare', '比較') : countView(algo.id, algo.name)), [comparing, algo]);
   useSyncHash(toHash({ algorithmId: algo.id, step: current, dataset: datasetId, custom, compare }));
 
   const goTo = useCallback(
@@ -159,6 +162,12 @@ export default function App() {
             <abbr title="VISualize Algorithms as Small, Cute, Stylized Characters.">VISA-SCSC</abbr> — <b>VIS</b>ualize{' '}
             <b>A</b>lgorithms as <b>S</b>mall, <b>C</b>ute, <b>S</b>tylized <b>C</b>haracters.
           </p>
+          {GA_ID && (
+            <p className="credit">
+              どのアルゴリズムが見られているかを知るため、Google アナリティクス（Cookie を使います）を使っています。自分で入れたデータは送りません。{' '}
+              <a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google での情報の使われかた</a>
+            </p>
+          )}
           <SeriesLinks current="visa" />
         </div>
       </div>
